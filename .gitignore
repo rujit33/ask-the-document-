@@ -1,0 +1,5 @@
+.env 
+.venv
+AGENTS.md
+opencode.json
+**/__pycache__/
