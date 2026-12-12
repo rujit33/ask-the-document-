@@ -24,6 +24,9 @@ curl -X POST http://127.0.0.1:8000/ask `
   -d "{\"question\":\"How much does standard delivery cost?\"}"
 ```
 
+or you can visit 
+http://127.0.0.1:8000/docs
+
 The first ingestion builds the index; later runs reuse unchanged chunks and only
 re-embed new or edited ones.
 
