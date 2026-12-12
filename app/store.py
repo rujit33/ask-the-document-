@@ -66,6 +66,33 @@ class VectorStore:
     def count(self) -> int:
         return self._collection.count()
 
+    def ids(self) -> list[str]:
+        """Return every chunk ID currently indexed."""
+        return list(self._collection.get(include=[])["ids"])
+
+    def records(self) -> dict[str, dict[str, str]]:
+        """Return stored text and metadata keyed by chunk ID.
+
+        Used by ingestion to reuse unchanged chunks and re-embed edited ones.
+        """
+        result = self._collection.get(include=["documents", "metadatas"])
+        documents = result.get("documents") or []
+        metadatas = result.get("metadatas") or []
+        records: dict[str, dict[str, str]] = {}
+        for index, chunk_id in enumerate(result["ids"]):
+            metadata = metadatas[index] or {} if index < len(metadatas) else {}
+            document = documents[index] or "" if index < len(documents) else ""
+            records[chunk_id] = {
+                "text": document,
+                **{key: str(value) for key, value in metadata.items()},
+            }
+        return records
+
+    def delete_ids(self, ids: Sequence[str]) -> None:
+        """Delete specific chunks by ID."""
+        if ids:
+            self._collection.delete(ids=list(ids))
+
     def add_chunks(
         self,
         chunks: Sequence[Chunk],
@@ -86,6 +113,7 @@ class VectorStore:
             documents=[chunk.text for chunk in chunks],
             metadatas=[
                 {
+                    "chunk_id": chunk.id,
                     "document": chunk.document,
                     "language": chunk.language,
                     "heading": chunk.heading,
@@ -122,7 +150,7 @@ class VectorStore:
             hits.append(
                 RetrievedChunk(
                     chunk=Chunk(
-                        id=chunk_id,
+                        id=str(metadata.get("chunk_id", chunk_id)),
                         document=str(metadata.get("document", "")),
                         language=str(metadata.get("language", "")),
                         heading=str(metadata.get("heading", "")),

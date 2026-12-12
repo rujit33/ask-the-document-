@@ -62,6 +62,25 @@ def test_add_chunks_and_count(tmp_path: Path) -> None:
     assert store.count() == 2
 
 
+def test_ids_and_delete_ids(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    store.add_chunks(_two_chunks(), [[1.0, 0.0], [0.0, 1.0]])
+
+    assert sorted(store.ids()) == ["a", "b"]
+
+    store.delete_ids(["a"])
+    assert store.ids() == ["b"]
+    assert store.count() == 1
+
+
+def test_chunk_id_is_in_metadata(tmp_path: Path) -> None:
+    store = _store(tmp_path)
+    store.add_chunks([_chunk("a")], [[1.0, 0.0]])
+
+    raw = store._collection.get(ids=["a"], include=["metadatas"])
+    assert raw["metadatas"][0]["chunk_id"] == "a"
+
+
 def test_search_returns_closest_first_with_metadata(tmp_path: Path) -> None:
     store = _store(tmp_path)
     store.add_chunks(_two_chunks(), [[1.0, 0.0], [0.0, 1.0]])

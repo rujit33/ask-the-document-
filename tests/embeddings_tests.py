@@ -41,6 +41,24 @@ def _api_error(status: int) -> APIError:
     return APIError(status, {"error": {"code": status, "message": f"status {status}"}})
 
 
+def _rate_limit_with_retry_info(seconds: float) -> APIError:
+    return APIError(
+        429,
+        {
+            "error": {
+                "code": 429,
+                "message": "quota exceeded",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                        "retryDelay": f"{seconds}s",
+                    }
+                ],
+            }
+        },
+    )
+
+
 class FakeClient:
     """Minimal stand-in for genai.Client that records every embed_content call."""
 
@@ -135,6 +153,20 @@ def test_retries_rate_limit_with_exponential_backoff() -> None:
     assert vectors == [[1.0], [1.0]]
     assert len(client.calls) == 3
     assert delays == [embeddings.RETRY_BASE_SECONDS, embeddings.RETRY_BASE_SECONDS * 2]
+
+
+def test_honours_server_retry_delay_when_present() -> None:
+    client = FakeClient(
+        responder=lambda contents: [[1.0] for _ in contents],
+        errors=[_rate_limit_with_retry_info(39), None],
+    )
+    delays: list[float] = []
+
+    with mock.patch.object(embeddings.time, "sleep", side_effect=delays.append):
+        assert embeddings.embed_query("hello", client=client) == [1.0]
+
+    assert len(client.calls) == 2
+    assert delays == [39 + embeddings.RETRY_MARGIN_SECONDS]
 
 
 def test_gives_up_after_three_rate_limited_attempts() -> None:

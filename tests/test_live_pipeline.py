@@ -1,9 +1,10 @@
 """Live end-to-end pipeline test using the real Gemini API.
 
 This makes actual embedding and generation calls (and therefore uses quota).
-It is skipped automatically when ``GEMINI_API_KEY`` is missing.
+It is opt-in: set ``RUN_LIVE_PIPELINE_TESTS=1`` (and a key) to run it.
 
 Run it alone:
+    set RUN_LIVE_PIPELINE_TESTS=1
     python -m pytest tests/test_live_pipeline.py -v
 
 The index is built once per test session in a temporary directory, not in the
@@ -43,10 +44,17 @@ LIVE_DOCUMENTS = (
     "he_04_gear_rental.md",
 )
 
-pytestmark = pytest.mark.skipif(
-    not os.environ.get("GEMINI_API_KEY", "").strip(),
-    reason="GEMINI_API_KEY is not set",
-)
+pytestmark = [
+    pytest.mark.live,
+    pytest.mark.skipif(
+        os.environ.get("RUN_LIVE_PIPELINE_TESTS") != "1",
+        reason="set RUN_LIVE_PIPELINE_TESTS=1 to make live Gemini calls",
+    ),
+    pytest.mark.skipif(
+        not os.environ.get("GEMINI_API_KEY", "").strip(),
+        reason="GEMINI_API_KEY is not set",
+    ),
+]
 
 HEBREW_RE = re.compile(r"[\u0590-\u05FF]")
 

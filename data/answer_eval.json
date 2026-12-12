@@ -1,0 +1,485 @@
+{
+  "generated_at": "2026-12-12T10:09:01.878472+00:00",
+  "config": {
+    "embedding_model": "gemini-embedding-001",
+    "llm_model": "gemini-3.5-flash-lite",
+    "index_chunks": 107,
+    "data_dir": "E:\\matat\\matat\\data"
+  },
+  "k": 6,
+  "metrics": {
+    "questions": 6,
+    "answerable_questions": 5,
+    "unanswerable_questions": 1,
+    "passed": 6,
+    "failed": 0,
+    "overall_pass_rate": 1.0,
+    "answerable_accuracy": 1.0,
+    "source_accuracy": 1.0,
+    "language_accuracy": 1.0,
+    "factual_accuracy": 1.0,
+    "grounding_accuracy": 1.0,
+    "mean_retrieval_ms": 625.5,
+    "mean_answer_ms": 4502.5,
+    "mean_total_ms": 5128.0,
+    "errors": 0
+  },
+  "failures": [],
+  "questions": [
+    {
+      "id": "q1",
+      "language": "en",
+      "question": "How much does standard delivery cost, and from what order value is it free?",
+      "question_in_english": "How much does standard delivery cost, and from what order value is it free?",
+      "answerable_expected": true,
+      "expected_answer": "Standard delivery costs 25 NIS. It is free for orders above 349 NIS.",
+      "expected_document": "en_02_shipping_policy.md",
+      "retrieved_documents": [
+        "en_02_shipping_policy.md",
+        "en_02_shipping_policy.md",
+        "en_02_shipping_policy.md",
+        "en_03_returns_and_refunds.md",
+        "en_03_returns_and_refunds.md",
+        "en_05_summit_club.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#3",
+          "heading": "Shipping Policy > Delivery inside Israel > Standard delivery",
+          "distance": 0.254716
+        },
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#8",
+          "heading": "Shipping Policy > International delivery",
+          "distance": 0.331695
+        },
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#4",
+          "heading": "Shipping Policy > Delivery inside Israel > Express delivery",
+          "distance": 0.332068
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#6",
+          "heading": "Returns and Refunds > Exchanges",
+          "distance": 0.335976
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#4",
+          "heading": "Returns and Refunds > Return shipping cost",
+          "distance": 0.34968
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#6",
+          "heading": "Summit Club > Tiers",
+          "distance": 0.361394
+        }
+      ],
+      "answer": {
+        "answerable": true,
+        "answer": "Standard delivery costs 25 NIS and is free for orders above 349 NIS.",
+        "sources": [
+          {
+            "document": "en_02_shipping_policy.md",
+            "passage": "- Arrives within 3 to 5 business days.\n- Costs 25 NIS.\n- Free for orders above 349 NIS."
+          }
+        ]
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": true,
+      "grounding_match": true,
+      "expected_number_recall": 1.0,
+      "overall_pass": true,
+      "retrieval_ms": 647.0,
+      "answer_ms": 2771.3,
+      "total_ms": 3418.3,
+      "error": null
+    },
+    {
+      "id": "q2",
+      "language": "en",
+      "question": "I am a Summit Club member. How many days do I have to return an item?",
+      "question_in_english": "I am a Summit Club member. How many days do I have to return an item?",
+      "answerable_expected": true,
+      "expected_answer": "30 days from delivery. (Non-members have 14 days.)",
+      "expected_document": "en_03_returns_and_refunds.md",
+      "retrieved_documents": [
+        "en_03_returns_and_refunds.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#2",
+          "heading": "Returns and Refunds > Return window",
+          "distance": 0.192757
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#6",
+          "heading": "Summit Club > Tiers",
+          "distance": 0.23818
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#8",
+          "heading": "Summit Club > Leaving the club",
+          "distance": 0.269097
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#3",
+          "heading": "Summit Club > Earning points",
+          "distance": 0.27392
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#4",
+          "heading": "Summit Club > Using points",
+          "distance": 0.282499
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#5",
+          "heading": "Summit Club > Birthday benefit",
+          "distance": 0.282736
+        }
+      ],
+      "answer": {
+        "answerable": true,
+        "answer": "As a Summit Club member, you have a 30-day window to return an item.",
+        "sources": [
+          {
+            "document": "en_03_returns_and_refunds.md",
+            "passage": "You can return an item for a refund within 14 days of the delivery date. Members of the Summit Club have a longer window of 30 days.\n\nThe item must be unused, clean and in its original packaging with the tags attached. We check every returned item at the warehouse before approving the refund."
+          },
+          {
+            "document": "en_05_summit_club.md",
+            "passage": "Your tier depends on how much you spent in the last 12 months.\n\n| Tier | Annual spend | Benefits |\n|---|---|---|\n| Base | Any | Points, birthday coupon, 30-day return window |\n| Ridge | 2,000 NIS or more | Everything in Base, plus early access to sales (24 hours before the public) |\n| Peak | 6,000 NIS or more | Everything in Ridge, plus free express delivery and 2 free rental days per year |\n\nTiers are recalculated on the first day of every month."
+          }
+        ]
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": true,
+      "grounding_match": true,
+      "expected_number_recall": 1.0,
+      "overall_pass": true,
+      "retrieval_ms": 899.2,
+      "answer_ms": 3948.1,
+      "total_ms": 4847.3,
+      "error": null
+    },
+    {
+      "id": "q3",
+      "language": "he",
+      "question": "מה שעות הפתיחה של הסניף בבאר שבע ביום שלישי?",
+      "question_in_english": "What are the opening hours of the Be'er Sheva branch on a Tuesday?",
+      "answerable_expected": true,
+      "expected_answer": "9:30 to 19:00. (The other two branches close at 20:00.)",
+      "expected_document": "he_01_branches_and_pickup.md",
+      "retrieved_documents": [
+        "he_01_branches_and_pickup.md",
+        "he_01_branches_and_pickup.md",
+        "he_01_branches_and_pickup.md",
+        "he_06_workshops_and_hikes.md",
+        "he_04_gear_rental.md",
+        "he_01_branches_and_pickup.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#3",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שעות פתיחה",
+          "distance": 0.251938
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#2",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > הסניפים שלנו",
+          "distance": 0.310396
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#4",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > חניה",
+          "distance": 0.311998
+        },
+        {
+          "document": "he_06_workshops_and_hikes.md",
+          "chunk_id": "he_06_workshops_and_hikes.md#3",
+          "heading": "סדנאות וטיולים מודרכים > טיול לילה במכתש רמון",
+          "distance": 0.320096
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#2",
+          "heading": "השכרת ציוד > איפה משכירים",
+          "distance": 0.323664
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#9",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שירותים בסניפים",
+          "distance": 0.325919
+        }
+      ],
+      "answer": {
+        "answerable": true,
+        "answer": "שעות הפתיחה של הסניף בבאר שבע בימים ראשון עד חמישי הן מ-9:30 עד 19:00.",
+        "sources": [
+          {
+            "document": "he_01_branches_and_pickup.md",
+            "passage": "סניפי חיפה ותל אביב:\n\n- ימים ראשון עד חמישי: 9:30 עד 20:00\n- יום שישי וערבי חג: 9:00 עד 14:00\n- שבת: סגור\n\nסניף באר שבע:\n\n- ימים ראשון עד חמישי: 9:30 עד 19:00\n- יום שישי וערבי חג: 9:00 עד 14:00\n- שבת: סגור\n\nבחול המועד כל הסניפים פתוחים עד 18:00."
+          }
+        ]
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": true,
+      "grounding_match": true,
+      "expected_number_recall": 1.0,
+      "overall_pass": true,
+      "retrieval_ms": 556.1,
+      "answer_ms": 6935.0,
+      "total_ms": 7491.1,
+      "error": null
+    },
+    {
+      "id": "q4",
+      "language": "he",
+      "question": "כמה עולה להשכיר אוהל זוגי ליום, ומה תקופת ההשכרה המינימלית?",
+      "question_in_english": "How much does it cost to rent a two-person tent per day, and what is the minimum rental period?",
+      "answerable_expected": true,
+      "expected_answer": "60 NIS per day. The minimum rental period is 2 days.",
+      "expected_document": "he_04_gear_rental.md",
+      "retrieved_documents": [
+        "he_04_gear_rental.md",
+        "he_04_gear_rental.md",
+        "he_04_gear_rental.md",
+        "he_03_repair_lab.md",
+        "he_04_gear_rental.md",
+        "he_04_gear_rental.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#3",
+          "heading": "השכרת ציוד > מחירון",
+          "distance": 0.222723
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#6",
+          "heading": "השכרת ציוד > ביטול",
+          "distance": 0.302089
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#7",
+          "heading": "השכרת ציוד > איחור בהחזרה",
+          "distance": 0.313357
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#3",
+          "heading": "מעבדת התיקונים > מחירון",
+          "distance": 0.314839
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#8",
+          "heading": "השכרת ציוד > ניקיון ונזק",
+          "distance": 0.317445
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#10",
+          "heading": "השכרת ציוד > השכרה לקבוצות",
+          "distance": 0.327401
+        }
+      ],
+      "answer": {
+        "answerable": true,
+        "answer": "השכרת אוהל זוגי עולה 60 שקלים ליום, ותקופת ההשכרה המינימלית היא יומיים.",
+        "sources": [
+          {
+            "document": "he_04_gear_rental.md",
+            "passage": "| פריט | מחיר ליום |\n|---|---|\n| אוהל זוגי | 60 ₪ |\n| אוהל לארבעה אנשים | 85 ₪ |\n| תרמיל 65 ליטר | 35 ₪ |\n| שק שינה | 30 ₪ |\n| גזייה (ללא מכל גז) | 20 ₪ |\n| מקלות הליכה, זוג | 15 ₪ |\n\nתקופת ההשכרה המינימלית היא 2 ימים."
+          }
+        ]
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": true,
+      "grounding_match": true,
+      "expected_number_recall": 1.0,
+      "overall_pass": true,
+      "retrieval_ms": 544.6,
+      "answer_ms": 1548.2,
+      "total_ms": 2092.8,
+      "error": null
+    },
+    {
+      "id": "q5",
+      "language": "en",
+      "question": "How much does it cost to replace a zipper at the repair lab?",
+      "question_in_english": "How much does it cost to replace a zipper at the repair lab?",
+      "answerable_expected": true,
+      "expected_answer": "90 NIS. Note: this answer exists only in a Hebrew document.",
+      "expected_document": "he_03_repair_lab.md",
+      "retrieved_documents": [
+        "he_03_repair_lab.md",
+        "he_03_repair_lab.md",
+        "he_01_branches_and_pickup.md",
+        "he_03_repair_lab.md",
+        "en_03_returns_and_refunds.md",
+        "en_04_warranty.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#3",
+          "heading": "מעבדת התיקונים > מחירון",
+          "distance": 0.27547
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#2",
+          "heading": "מעבדת התיקונים > מה אנחנו מתקנים",
+          "distance": 0.316402
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#9",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שירותים בסניפים",
+          "distance": 0.361087
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#6",
+          "heading": "מעבדת התיקונים > איך מוסרים מוצר לתיקון",
+          "distance": 0.365389
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#4",
+          "heading": "Returns and Refunds > Return shipping cost",
+          "distance": 0.369876
+        },
+        {
+          "document": "en_04_warranty.md",
+          "chunk_id": "en_04_warranty.md#5",
+          "heading": "Warranty > What it does not cover",
+          "distance": 0.371121
+        }
+      ],
+      "answer": {
+        "answerable": true,
+        "answer": "Replacing a zipper at the repair lab costs 90 NIS.",
+        "sources": [
+          {
+            "document": "he_03_repair_lab.md",
+            "passage": "| תיקון | מחיר |\n|---|---|\n| החלפת רוכסן | 90 ₪ |\n| החלפת חוליה במוט אוהל | 45 ₪ |\n| איטום תפרים מחדש לאוהל זוגי | 160 ₪ |\n| החלפת אבזם בתרמיל | 30 ₪ |\n| הטלאת קרע עד 10 ס\"מ | 55 ₪ |\n\nלפני כל תיקון תקבלו הצעת מחיר. לא נתחיל בעבודה בלי אישור שלכם."
+          }
+        ]
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": true,
+      "grounding_match": true,
+      "expected_number_recall": 1.0,
+      "overall_pass": true,
+      "retrieval_ms": 558.5,
+      "answer_ms": 6011.9,
+      "total_ms": 6570.4,
+      "error": null
+    },
+    {
+      "id": "q6",
+      "language": "en",
+      "question": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+      "question_in_english": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+      "answerable_expected": false,
+      "expected_answer": "The documents do not say. The system should answer that it does not know and set answerable to false.",
+      "expected_document": null,
+      "retrieved_documents": [
+        "en_01_company_overview.md",
+        "en_06_tent_care_guide.md",
+        "en_06_tent_care_guide.md",
+        "en_04_warranty.md",
+        "en_01_company_overview.md",
+        "en_06_tent_care_guide.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_01_company_overview.md",
+          "chunk_id": "en_01_company_overview.md#4",
+          "heading": "About Tavor Trail Gear > The Ridgeline brand",
+          "distance": 0.253712
+        },
+        {
+          "document": "en_06_tent_care_guide.md",
+          "chunk_id": "en_06_tent_care_guide.md#2",
+          "heading": "Tent Care Guide > Ridgeline Aravah 2 at a glance",
+          "distance": 0.257439
+        },
+        {
+          "document": "en_06_tent_care_guide.md",
+          "chunk_id": "en_06_tent_care_guide.md#1",
+          "heading": "Tent Care Guide",
+          "distance": 0.345127
+        },
+        {
+          "document": "en_04_warranty.md",
+          "chunk_id": "en_04_warranty.md#2",
+          "heading": "Warranty > Ridgeline products",
+          "distance": 0.346483
+        },
+        {
+          "document": "en_01_company_overview.md",
+          "chunk_id": "en_01_company_overview.md#3",
+          "heading": "About Tavor Trail Gear > How we grew",
+          "distance": 0.347831
+        },
+        {
+          "document": "en_06_tent_care_guide.md",
+          "chunk_id": "en_06_tent_care_guide.md#7",
+          "heading": "Tent Care Guide > Seams",
+          "distance": 0.349854
+        }
+      ],
+      "answer": {
+        "answerable": false,
+        "answer": "I could not find that in the documents.",
+        "sources": []
+      },
+      "answerable_match": true,
+      "source_match": true,
+      "language_match": true,
+      "fact_match": null,
+      "grounding_match": true,
+      "expected_number_recall": null,
+      "overall_pass": true,
+      "retrieval_ms": 547.7,
+      "answer_ms": 5800.5,
+      "total_ms": 6348.2,
+      "error": null
+    }
+  ]
+}

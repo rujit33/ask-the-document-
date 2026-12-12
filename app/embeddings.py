@@ -9,6 +9,7 @@ metered per request.
 from __future__ import annotations
 
 import os
+import re
 import time
 from collections.abc import Iterable, Sequence
 
@@ -24,7 +25,9 @@ QUERY_TASK = "RETRIEVAL_QUERY"
 
 MAX_ATTEMPTS = 3
 RETRY_BASE_SECONDS = 1.0
+RETRY_MARGIN_SECONDS = 0.5
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
+_RETRY_IN_MESSAGE_RE = re.compile(r"retry in ([\d.]+)s", re.IGNORECASE)
 
 
 class EmbeddingError(RuntimeError):
@@ -52,6 +55,27 @@ def _status_code(exc: Exception) -> int | None:
         if isinstance(value, int):
             return value
     return None
+
+
+def _server_retry_delay(exc: Exception) -> float | None:
+    """Read Google's RetryInfo delay ("39s") so free-tier limits can recover."""
+    payload = getattr(exc, "response_json", None) or getattr(exc, "details", None)
+    if isinstance(payload, dict):
+        error = payload.get("error", payload)
+        details = error.get("details", []) if isinstance(error, dict) else []
+        for detail in details or []:
+            if not isinstance(detail, dict):
+                continue
+            if not str(detail.get("@type", "")).endswith("RetryInfo"):
+                continue
+            raw = detail.get("retryDelay")
+            if isinstance(raw, str):
+                match = re.fullmatch(r"([\d.]+)s", raw.strip())
+                if match:
+                    return float(match.group(1))
+
+    match = _RETRY_IN_MESSAGE_RE.search(str(exc))
+    return float(match.group(1)) if match else None
 
 
 def _parse_vectors(response: types.EmbedContentResponse, expected: int) -> list[list[float]]:
@@ -84,7 +108,12 @@ def _embed_batch(
         except Exception as exc:  # noqa: BLE001 - classify by status, then re-raise
             status = _status_code(exc)
             if status in RETRYABLE_STATUS and attempt < MAX_ATTEMPTS:
-                time.sleep(RETRY_BASE_SECONDS * 2 ** (attempt - 1))
+                delay = _server_retry_delay(exc)
+                if delay is None:
+                    delay = RETRY_BASE_SECONDS * 2 ** (attempt - 1)
+                else:
+                    delay += RETRY_MARGIN_SECONDS
+                time.sleep(delay)
                 continue
             raise EmbeddingError(
                 f"embedding request failed (status={status}, attempt {attempt}/{MAX_ATTEMPTS})"

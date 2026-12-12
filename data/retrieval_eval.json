@@ -1,0 +1,350 @@
+{
+  "generated_at": "2026-12-12T10:08:22.999782+00:00",
+  "config": {
+    "embedding_model": "gemini-embedding-001",
+    "index_chunks": 107,
+    "data_dir": "E:\\matat\\matat\\data"
+  },
+  "k": 5,
+  "metrics": {
+    "answerable_questions": 5,
+    "unanswerable_questions": 1,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "mean_latency_ms": 640.2,
+    "errors": 0
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "language": "en",
+      "question": "How much does standard delivery cost, and from what order value is it free?",
+      "question_in_english": "How much does standard delivery cost, and from what order value is it free?",
+      "answerable": true,
+      "expected_document": "en_02_shipping_policy.md",
+      "retrieved_documents": [
+        "en_02_shipping_policy.md",
+        "en_02_shipping_policy.md",
+        "en_02_shipping_policy.md",
+        "en_03_returns_and_refunds.md",
+        "en_03_returns_and_refunds.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#3",
+          "heading": "Shipping Policy > Delivery inside Israel > Standard delivery",
+          "distance": 0.254716
+        },
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#8",
+          "heading": "Shipping Policy > International delivery",
+          "distance": 0.331695
+        },
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#4",
+          "heading": "Shipping Policy > Delivery inside Israel > Express delivery",
+          "distance": 0.332068
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#6",
+          "heading": "Returns and Refunds > Exchanges",
+          "distance": 0.335976
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#4",
+          "heading": "Returns and Refunds > Return shipping cost",
+          "distance": 0.34968
+        }
+      ],
+      "rank": 1,
+      "latency_ms": 671.7,
+      "error": null,
+      "excluded_from_retrieval_metrics": false,
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "q2",
+      "language": "en",
+      "question": "I am a Summit Club member. How many days do I have to return an item?",
+      "question_in_english": "I am a Summit Club member. How many days do I have to return an item?",
+      "answerable": true,
+      "expected_document": "en_03_returns_and_refunds.md",
+      "retrieved_documents": [
+        "en_03_returns_and_refunds.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md",
+        "en_05_summit_club.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#2",
+          "heading": "Returns and Refunds > Return window",
+          "distance": 0.193269
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#6",
+          "heading": "Summit Club > Tiers",
+          "distance": 0.238016
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#8",
+          "heading": "Summit Club > Leaving the club",
+          "distance": 0.269387
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#3",
+          "heading": "Summit Club > Earning points",
+          "distance": 0.274081
+        },
+        {
+          "document": "en_05_summit_club.md",
+          "chunk_id": "en_05_summit_club.md#5",
+          "heading": "Summit Club > Birthday benefit",
+          "distance": 0.282718
+        }
+      ],
+      "rank": 1,
+      "latency_ms": 542.1,
+      "error": null,
+      "excluded_from_retrieval_metrics": false,
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "q3",
+      "language": "he",
+      "question": "מה שעות הפתיחה של הסניף בבאר שבע ביום שלישי?",
+      "question_in_english": "What are the opening hours of the Be'er Sheva branch on a Tuesday?",
+      "answerable": true,
+      "expected_document": "he_01_branches_and_pickup.md",
+      "retrieved_documents": [
+        "he_01_branches_and_pickup.md",
+        "he_01_branches_and_pickup.md",
+        "he_01_branches_and_pickup.md",
+        "he_06_workshops_and_hikes.md",
+        "he_04_gear_rental.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#3",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שעות פתיחה",
+          "distance": 0.251938
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#2",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > הסניפים שלנו",
+          "distance": 0.310396
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#4",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > חניה",
+          "distance": 0.311998
+        },
+        {
+          "document": "he_06_workshops_and_hikes.md",
+          "chunk_id": "he_06_workshops_and_hikes.md#3",
+          "heading": "סדנאות וטיולים מודרכים > טיול לילה במכתש רמון",
+          "distance": 0.320096
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#2",
+          "heading": "השכרת ציוד > איפה משכירים",
+          "distance": 0.323664
+        }
+      ],
+      "rank": 1,
+      "latency_ms": 544.9,
+      "error": null,
+      "excluded_from_retrieval_metrics": false,
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "q4",
+      "language": "he",
+      "question": "כמה עולה להשכיר אוהל זוגי ליום, ומה תקופת ההשכרה המינימלית?",
+      "question_in_english": "How much does it cost to rent a two-person tent per day, and what is the minimum rental period?",
+      "answerable": true,
+      "expected_document": "he_04_gear_rental.md",
+      "retrieved_documents": [
+        "he_04_gear_rental.md",
+        "he_04_gear_rental.md",
+        "he_04_gear_rental.md",
+        "he_03_repair_lab.md",
+        "he_04_gear_rental.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#3",
+          "heading": "השכרת ציוד > מחירון",
+          "distance": 0.222723
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#6",
+          "heading": "השכרת ציוד > ביטול",
+          "distance": 0.302089
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#7",
+          "heading": "השכרת ציוד > איחור בהחזרה",
+          "distance": 0.313357
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#3",
+          "heading": "מעבדת התיקונים > מחירון",
+          "distance": 0.314839
+        },
+        {
+          "document": "he_04_gear_rental.md",
+          "chunk_id": "he_04_gear_rental.md#8",
+          "heading": "השכרת ציוד > ניקיון ונזק",
+          "distance": 0.317445
+        }
+      ],
+      "rank": 1,
+      "latency_ms": 560.1,
+      "error": null,
+      "excluded_from_retrieval_metrics": false,
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "q5",
+      "language": "en",
+      "question": "How much does it cost to replace a zipper at the repair lab?",
+      "question_in_english": "How much does it cost to replace a zipper at the repair lab?",
+      "answerable": true,
+      "expected_document": "he_03_repair_lab.md",
+      "retrieved_documents": [
+        "he_03_repair_lab.md",
+        "he_03_repair_lab.md",
+        "he_01_branches_and_pickup.md",
+        "he_03_repair_lab.md",
+        "en_03_returns_and_refunds.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#3",
+          "heading": "מעבדת התיקונים > מחירון",
+          "distance": 0.27547
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#2",
+          "heading": "מעבדת התיקונים > מה אנחנו מתקנים",
+          "distance": 0.316402
+        },
+        {
+          "document": "he_01_branches_and_pickup.md",
+          "chunk_id": "he_01_branches_and_pickup.md#9",
+          "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שירותים בסניפים",
+          "distance": 0.361087
+        },
+        {
+          "document": "he_03_repair_lab.md",
+          "chunk_id": "he_03_repair_lab.md#6",
+          "heading": "מעבדת התיקונים > איך מוסרים מוצר לתיקון",
+          "distance": 0.365389
+        },
+        {
+          "document": "en_03_returns_and_refunds.md",
+          "chunk_id": "en_03_returns_and_refunds.md#4",
+          "heading": "Returns and Refunds > Return shipping cost",
+          "distance": 0.369876
+        }
+      ],
+      "rank": 1,
+      "latency_ms": 882.5,
+      "error": null,
+      "excluded_from_retrieval_metrics": false,
+      "recall_at_1": true,
+      "recall_at_3": true,
+      "recall_at_5": true,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "q6",
+      "language": "en",
+      "question": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+      "question_in_english": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+      "answerable": false,
+      "expected_document": null,
+      "retrieved_documents": [
+        "en_01_company_overview.md",
+        "en_06_tent_care_guide.md",
+        "en_06_tent_care_guide.md",
+        "en_04_warranty.md",
+        "en_01_company_overview.md"
+      ],
+      "retrieved_chunks": [
+        {
+          "document": "en_01_company_overview.md",
+          "chunk_id": "en_01_company_overview.md#4",
+          "heading": "About Tavor Trail Gear > The Ridgeline brand",
+          "distance": 0.25461
+        },
+        {
+          "document": "en_06_tent_care_guide.md",
+          "chunk_id": "en_06_tent_care_guide.md#2",
+          "heading": "Tent Care Guide > Ridgeline Aravah 2 at a glance",
+          "distance": 0.25717
+        },
+        {
+          "document": "en_06_tent_care_guide.md",
+          "chunk_id": "en_06_tent_care_guide.md#1",
+          "heading": "Tent Care Guide",
+          "distance": 0.345393
+        },
+        {
+          "document": "en_04_warranty.md",
+          "chunk_id": "en_04_warranty.md#2",
+          "heading": "Warranty > Ridgeline products",
+          "distance": 0.347452
+        },
+        {
+          "document": "en_01_company_overview.md",
+          "chunk_id": "en_01_company_overview.md#3",
+          "heading": "About Tavor Trail Gear > How we grew",
+          "distance": 0.349182
+        }
+      ],
+      "rank": null,
+      "latency_ms": 908.3,
+      "error": null,
+      "excluded_from_retrieval_metrics": true
+    }
+  ],
+  "unanswerable_skipped": [
+    "q6"
+  ]
+}

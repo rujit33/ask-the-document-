@@ -1,0 +1,56 @@
+[
+  {
+    "id": "q1",
+    "language": "en",
+    "question": "How much does standard delivery cost, and from what order value is it free?",
+    "question_in_english": "How much does standard delivery cost, and from what order value is it free?",
+    "answerable": true,
+    "expected_answer": "Standard delivery costs 25 NIS. It is free for orders above 349 NIS.",
+    "source_document": "en_02_shipping_policy.md"
+  },
+  {
+    "id": "q2",
+    "language": "en",
+    "question": "I am a Summit Club member. How many days do I have to return an item?",
+    "question_in_english": "I am a Summit Club member. How many days do I have to return an item?",
+    "answerable": true,
+    "expected_answer": "30 days from delivery. (Non-members have 14 days.)",
+    "source_document": "en_03_returns_and_refunds.md"
+  },
+  {
+    "id": "q3",
+    "language": "he",
+    "question": "מה שעות הפתיחה של הסניף בבאר שבע ביום שלישי?",
+    "question_in_english": "What are the opening hours of the Be'er Sheva branch on a Tuesday?",
+    "answerable": true,
+    "expected_answer": "9:30 to 19:00. (The other two branches close at 20:00.)",
+    "source_document": "he_01_branches_and_pickup.md"
+  },
+  {
+    "id": "q4",
+    "language": "he",
+    "question": "כמה עולה להשכיר אוהל זוגי ליום, ומה תקופת ההשכרה המינימלית?",
+    "question_in_english": "How much does it cost to rent a two-person tent per day, and what is the minimum rental period?",
+    "answerable": true,
+    "expected_answer": "60 NIS per day. The minimum rental period is 2 days.",
+    "source_document": "he_04_gear_rental.md"
+  },
+  {
+    "id": "q5",
+    "language": "en",
+    "question": "How much does it cost to replace a zipper at the repair lab?",
+    "question_in_english": "How much does it cost to replace a zipper at the repair lab?",
+    "answerable": true,
+    "expected_answer": "90 NIS. Note: this answer exists only in a Hebrew document.",
+    "source_document": "he_03_repair_lab.md"
+  },
+  {
+    "id": "q6",
+    "language": "en",
+    "question": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+    "question_in_english": "What is the purchase price of the Ridgeline Aravah 2 tent?",
+    "answerable": false,
+    "expected_answer": "The documents do not say. The system should answer that it does not know and set answerable to false.",
+    "source_document": null
+  }
+]
