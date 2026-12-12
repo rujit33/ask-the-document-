@@ -35,8 +35,8 @@ re-embed new or edited ones.
 ```
 
 Reports are written to `data/retrieval_eval.json` and `data/answer_eval.json`.
-The scripts use the exact questions in `data/questions.json`, including the
-cross-language cases and the unanswerable question.
+The scripts use the exact questions in `questions.json` in the repository root,
+including the cross-language cases and the unanswerable question.
 
 Tests (mocked, no Gemini calls):
 
@@ -86,8 +86,9 @@ $env:RUN_LIVE_EMBEDDING_TESTS="1"
 
 ## Results
 
-Live run on 2026-12-12 with `gemini-embedding-001`, `gemini-3.5-flash-lite`, and
-107 indexed chunks.
+Live run on 2026-12-12 using the supplied root `questions.json`,
+`gemini-embedding-001`, `gemini-3.5-flash-lite`, and 107 indexed chunks.
+Latency varies with free-tier throttling; accuracy was stable across runs.
 
 Retrieval (5 answerable questions; q6 excluded):
 
@@ -97,7 +98,7 @@ Retrieval (5 answerable questions; q6 excluded):
 | Recall@3 | 1.000 |
 | Recall@5 | 1.000 |
 | MRR | 1.000 |
-| Mean retrieval latency | 640.2 ms |
+| Mean retrieval latency | 3390.5 ms |
 
 End-to-end answers:
 
@@ -109,16 +110,16 @@ End-to-end answers:
 | Language consistency | 1.000 |
 | Factual accuracy | 1.000 |
 | Grounding accuracy | 1.000 |
-| Mean retrieval time | 625.5 ms |
-| Mean answer time | 4502.5 ms |
-| Mean total time | 5128.0 ms |
+| Mean retrieval time | 6508.4 ms |
+| Mean answer time | 2161.3 ms |
+| Mean total time | 8669.7 ms |
 
 | ID | Question | Answerable | Source | System answer | Correct |
 |---|---|---|---|---|---|
 | q1 | How much does standard delivery cost, and from what order value is it free? | Yes | en_02_shipping_policy.md | Standard delivery costs 25 NIS and is free for orders above 349 NIS. | Yes |
 | q2 | I am a Summit Club member. How many days do I have to return an item? | Yes | en_03_returns_and_refunds.md | As a Summit Club member, you have a 30-day window to return an item. | Yes |
 | q3 | מה שעות הפתיחה של הסניף בבאר שבע ביום שלישי? | Yes | he_01_branches_and_pickup.md | שעות הפתיחה של הסניף בבאר שבע בימים ראשון עד חמישי הן מ-9:30 עד 19:00. | Yes |
-| q4 | כמה עולה להשכיר אוהל זוגי ליום, ומה תקופת ההשכרה המינימלית? | Yes | he_04_gear_rental.md | השכרת אוהל זוגי עולה 60 שקלים ליום, ותקופת ההשכרה המינימלית היא יומיים. | Yes |
+| q4 | כמה עולה להשכיר אוהל זוגי ליום, ומה תקופת ההשכרה המינימלית? | Yes | he_04_gear_rental.md | עלות השכרת אוהל זוגי היא 60 ₪ ליום, ותקופת ההשכרה המינימלית היא 2 ימים. | Yes |
 | q5 | How much does it cost to replace a zipper at the repair lab? | Yes | he_03_repair_lab.md | Replacing a zipper at the repair lab costs 90 NIS. | Yes |
 | q6 | What is the purchase price of the Ridgeline Aravah 2 tent? | No | — | I could not find that in the documents. | Yes |
 
@@ -168,6 +169,6 @@ still uses a 29-chunk subset to keep its footprint small.
 
 ## Time spent
 
-Roughly 3 hours of focused work, including the existing module review, the
+Roughly 3.5 hours of focused work, including the existing module review, the
 persistent store and ingestion changes, evaluation code and tests, the live
-ingestion/evaluation runs, and this README.
+ingestion/evaluation runs, the final root-dataset rerun, and this README.

@@ -1,4 +1,4 @@
-"""Evaluate the complete retrieve-then-answer pipeline against data/questions.json.
+"""Evaluate the complete retrieve-then-answer pipeline against root questions.json.
 
 Usage:
     python scripts/evaluate_answers.py

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:08:22.999782+00:00",
+  "generated_at": "2026-12-12T10:29:27.074756+00:00",
   "config": {
     "embedding_model": "gemini-embedding-001",
     "index_chunks": 107,
@@ -13,7 +13,7 @@
     "recall_at_3": 1.0,
     "recall_at_5": 1.0,
     "mrr": 1.0,
-    "mean_latency_ms": 640.2,
+    "mean_latency_ms": 3390.5,
     "errors": 0
   },
   "questions": [
@@ -36,35 +36,35 @@
           "document": "en_02_shipping_policy.md",
           "chunk_id": "en_02_shipping_policy.md#3",
           "heading": "Shipping Policy > Delivery inside Israel > Standard delivery",
-          "distance": 0.254716
-        },
-        {
-          "document": "en_02_shipping_policy.md",
-          "chunk_id": "en_02_shipping_policy.md#8",
-          "heading": "Shipping Policy > International delivery",
-          "distance": 0.331695
+          "distance": 0.254896
         },
         {
           "document": "en_02_shipping_policy.md",
           "chunk_id": "en_02_shipping_policy.md#4",
           "heading": "Shipping Policy > Delivery inside Israel > Express delivery",
-          "distance": 0.332068
+          "distance": 0.331428
+        },
+        {
+          "document": "en_02_shipping_policy.md",
+          "chunk_id": "en_02_shipping_policy.md#8",
+          "heading": "Shipping Policy > International delivery",
+          "distance": 0.331699
         },
         {
           "document": "en_03_returns_and_refunds.md",
           "chunk_id": "en_03_returns_and_refunds.md#6",
           "heading": "Returns and Refunds > Exchanges",
-          "distance": 0.335976
+          "distance": 0.336004
         },
         {
           "document": "en_03_returns_and_refunds.md",
           "chunk_id": "en_03_returns_and_refunds.md#4",
           "heading": "Returns and Refunds > Return shipping cost",
-          "distance": 0.34968
+          "distance": 0.349577
         }
       ],
       "rank": 1,
-      "latency_ms": 671.7,
+      "latency_ms": 1114.3,
       "error": null,
       "excluded_from_retrieval_metrics": false,
       "recall_at_1": true,
@@ -91,35 +91,35 @@
           "document": "en_03_returns_and_refunds.md",
           "chunk_id": "en_03_returns_and_refunds.md#2",
           "heading": "Returns and Refunds > Return window",
-          "distance": 0.193269
+          "distance": 0.192757
         },
         {
           "document": "en_05_summit_club.md",
           "chunk_id": "en_05_summit_club.md#6",
           "heading": "Summit Club > Tiers",
-          "distance": 0.238016
+          "distance": 0.23818
         },
         {
           "document": "en_05_summit_club.md",
           "chunk_id": "en_05_summit_club.md#8",
           "heading": "Summit Club > Leaving the club",
-          "distance": 0.269387
+          "distance": 0.269097
         },
         {
           "document": "en_05_summit_club.md",
           "chunk_id": "en_05_summit_club.md#3",
           "heading": "Summit Club > Earning points",
-          "distance": 0.274081
+          "distance": 0.27392
         },
         {
           "document": "en_05_summit_club.md",
-          "chunk_id": "en_05_summit_club.md#5",
-          "heading": "Summit Club > Birthday benefit",
-          "distance": 0.282718
+          "chunk_id": "en_05_summit_club.md#4",
+          "heading": "Summit Club > Using points",
+          "distance": 0.282499
         }
       ],
       "rank": 1,
-      "latency_ms": 542.1,
+      "latency_ms": 3943.7,
       "error": null,
       "excluded_from_retrieval_metrics": false,
       "recall_at_1": true,
@@ -146,35 +146,35 @@
           "document": "he_01_branches_and_pickup.md",
           "chunk_id": "he_01_branches_and_pickup.md#3",
           "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שעות פתיחה",
-          "distance": 0.251938
+          "distance": 0.251366
         },
         {
           "document": "he_01_branches_and_pickup.md",
           "chunk_id": "he_01_branches_and_pickup.md#2",
           "heading": "סניפים, שעות פתיחה ואיסוף עצמי > הסניפים שלנו",
-          "distance": 0.310396
+          "distance": 0.310017
         },
         {
           "document": "he_01_branches_and_pickup.md",
           "chunk_id": "he_01_branches_and_pickup.md#4",
           "heading": "סניפים, שעות פתיחה ואיסוף עצמי > חניה",
-          "distance": 0.311998
+          "distance": 0.311448
         },
         {
           "document": "he_06_workshops_and_hikes.md",
           "chunk_id": "he_06_workshops_and_hikes.md#3",
           "heading": "סדנאות וטיולים מודרכים > טיול לילה במכתש רמון",
-          "distance": 0.320096
+          "distance": 0.319589
         },
         {
           "document": "he_04_gear_rental.md",
           "chunk_id": "he_04_gear_rental.md#2",
           "heading": "השכרת ציוד > איפה משכירים",
-          "distance": 0.323664
+          "distance": 0.323277
         }
       ],
       "rank": 1,
-      "latency_ms": 544.9,
+      "latency_ms": 4013.4,
       "error": null,
       "excluded_from_retrieval_metrics": false,
       "recall_at_1": true,
@@ -229,7 +229,7 @@
         }
       ],
       "rank": 1,
-      "latency_ms": 560.1,
+      "latency_ms": 3902.6,
       "error": null,
       "excluded_from_retrieval_metrics": false,
       "recall_at_1": true,
@@ -256,35 +256,35 @@
           "document": "he_03_repair_lab.md",
           "chunk_id": "he_03_repair_lab.md#3",
           "heading": "מעבדת התיקונים > מחירון",
-          "distance": 0.27547
+          "distance": 0.274867
         },
         {
           "document": "he_03_repair_lab.md",
           "chunk_id": "he_03_repair_lab.md#2",
           "heading": "מעבדת התיקונים > מה אנחנו מתקנים",
-          "distance": 0.316402
+          "distance": 0.315943
         },
         {
           "document": "he_01_branches_and_pickup.md",
           "chunk_id": "he_01_branches_and_pickup.md#9",
           "heading": "סניפים, שעות פתיחה ואיסוף עצמי > שירותים בסניפים",
-          "distance": 0.361087
+          "distance": 0.360234
         },
         {
           "document": "he_03_repair_lab.md",
           "chunk_id": "he_03_repair_lab.md#6",
           "heading": "מעבדת התיקונים > איך מוסרים מוצר לתיקון",
-          "distance": 0.365389
+          "distance": 0.365221
         },
         {
           "document": "en_03_returns_and_refunds.md",
           "chunk_id": "en_03_returns_and_refunds.md#4",
           "heading": "Returns and Refunds > Return shipping cost",
-          "distance": 0.369876
+          "distance": 0.369412
         }
       ],
       "rank": 1,
-      "latency_ms": 882.5,
+      "latency_ms": 3978.3,
       "error": null,
       "excluded_from_retrieval_metrics": false,
       "recall_at_1": true,
@@ -311,35 +311,35 @@
           "document": "en_01_company_overview.md",
           "chunk_id": "en_01_company_overview.md#4",
           "heading": "About Tavor Trail Gear > The Ridgeline brand",
-          "distance": 0.25461
+          "distance": 0.253712
         },
         {
           "document": "en_06_tent_care_guide.md",
           "chunk_id": "en_06_tent_care_guide.md#2",
           "heading": "Tent Care Guide > Ridgeline Aravah 2 at a glance",
-          "distance": 0.25717
+          "distance": 0.257439
         },
         {
           "document": "en_06_tent_care_guide.md",
           "chunk_id": "en_06_tent_care_guide.md#1",
           "heading": "Tent Care Guide",
-          "distance": 0.345393
+          "distance": 0.345127
         },
         {
           "document": "en_04_warranty.md",
           "chunk_id": "en_04_warranty.md#2",
           "heading": "Warranty > Ridgeline products",
-          "distance": 0.347452
+          "distance": 0.346483
         },
         {
           "document": "en_01_company_overview.md",
           "chunk_id": "en_01_company_overview.md#3",
           "heading": "About Tavor Trail Gear > How we grew",
-          "distance": 0.349182
+          "distance": 0.347831
         }
       ],
       "rank": null,
-      "latency_ms": 908.3,
+      "latency_ms": 3956.1,
       "error": null,
       "excluded_from_retrieval_metrics": true
     }

@@ -1,4 +1,4 @@
-"""Evaluate retrieval quality against data/questions.json.
+"""Evaluate retrieval quality against questions.json in the repo root.
 
 Usage:
     python scripts/evaluate_retrieval.py

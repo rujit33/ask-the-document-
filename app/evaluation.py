@@ -18,7 +18,7 @@ from typing import Callable, Sequence
 from app.answer import Answer, detect_language
 from app.store import RetrievedChunk
 
-QUESTIONS_PATH = Path(__file__).resolve().parent.parent / "data" / "questions.json"
+QUESTIONS_PATH = Path(__file__).resolve().parent.parent / "questions.json"
 DEFAULT_ANSWER_TOP_K = 6
 
 LANGUAGES = frozenset({"en", "he"})
