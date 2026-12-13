@@ -158,15 +158,14 @@ def test_no_passages_returns_unanswerable_without_calling_llm() -> None:
     assert client.calls == []
 
 
-def test_invalid_citations_fall_back_to_top_passage() -> None:
+def test_invalid_citations_raise_instead_of_fabricating_a_source() -> None:
     passages = _passages(3)
     client = FakeClient(
         responses=[SimpleNamespace(parsed=_payload(supporting_passages=[99, 0, -2]))]
     )
 
-    result = answer_question("question", passages, client=client)
-
-    assert result.sources == [Source(document="en_01_test.md", passage="passage 1")]
+    with pytest.raises(AnswerError, match="cited no valid passage"):
+        answer_question("question", passages, client=client)
 
 
 def test_sources_are_deduplicated_capped_and_rank_ordered() -> None:
@@ -191,24 +190,18 @@ def test_sources_are_deduplicated_capped_and_rank_ordered() -> None:
     ]
 
 
-def test_blank_answer_is_treated_as_unanswerable() -> None:
+def test_blank_answer_raises_instead_of_faking_unanswerable() -> None:
     client = FakeClient(responses=[SimpleNamespace(parsed=_payload(answer="   "))])
 
-    result = answer_question("question", _passages(2), client=client)
-
-    assert result.answerable is False
-    assert result.answer == NOT_IN_DOCUMENTS["en"]
-    assert result.sources == []
+    with pytest.raises(AnswerError, match="returned no answer"):
+        answer_question("question", _passages(2), client=client)
 
 
-def test_malformed_json_falls_back_safely() -> None:
+def test_malformed_json_raises_instead_of_masking_the_failure() -> None:
     client = FakeClient(responses=[SimpleNamespace(parsed=None, text="{not valid json")])
 
-    result = answer_question("question", _passages(2), client=client)
-
-    assert result.answerable is False
-    assert result.answer == NOT_IN_DOCUMENTS["en"]
-    assert result.sources == []
+    with pytest.raises(AnswerError, match="malformed JSON"):
+        answer_question("question", _passages(2), client=client)
 
 
 def test_text_json_is_parsed_when_parsed_is_absent() -> None:

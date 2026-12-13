@@ -6,6 +6,8 @@ reading those passages, not by a similarity threshold.
 
 Sources are rebuilt in code from the passage numbers the model cites, so the
 returned ``document`` and ``passage`` values are always the exact chunk data.
+An answerable response with no valid citation, or malformed output, is raised
+as ``AnswerError``; the pipeline never invents a source or fakes an answer.
 """
 
 from __future__ import annotations
@@ -174,8 +176,6 @@ def _sources_from_citations(
             if isinstance(number, int) and 1 <= number <= len(passages)
         }
     )
-    if not valid:
-        valid = [1]
 
     return [
         Source(document=passages[index - 1].chunk.document, passage=passages[index - 1].chunk.text)
@@ -207,20 +207,20 @@ def answer_question(
     model = model or llm_model()
 
     response = _call_llm(client, model, _build_prompt(question, passages, language))
-    try:
-        parsed = _parse_response(response)
-    except AnswerError:
+    parsed = _parse_response(response)
+
+    if not parsed.answerable:
         return _unanswerable(language)
 
     answer = parsed.answer.strip()
-    if not parsed.answerable or not answer:
-        return _unanswerable(language)
+    if not answer:
+        raise AnswerError("the model marked the question answerable but returned no answer")
 
-    return Answer(
-        answer=answer,
-        answerable=True,
-        sources=_sources_from_citations(passages, parsed.supporting_passages),
-    )
+    sources = _sources_from_citations(passages, parsed.supporting_passages)
+    if not sources:
+        raise AnswerError("the model marked the question answerable but cited no valid passage")
+
+    return Answer(answer=answer, answerable=True, sources=sources)
 
 
 __all__ = [
