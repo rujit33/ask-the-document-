@@ -26,7 +26,7 @@ COLLECTION_NAME = "chunks"
 MODEL_METADATA_KEY = "embedding_model"
 DEFAULT_TOP_K = 6
 
-# ponytail: cosine space is fixed here; revisit only if another distance is needed.
+# Cosine similarity is used for all embedding comparisons in this collection.
 _COLLECTION_CONFIGURATION = {"hnsw": {"space": "cosine"}}
 
 

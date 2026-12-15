@@ -3,9 +3,8 @@
 Retrieval is deliberately unaware of language: both languages are searched so
 an English question can surface a Hebrew passage and vice versa.
 
-The context is capped at ``MAX_TOP_K`` (the guide suggests 6 to 8 passages);
-the default is the smaller value, which is enough for this corpus and keeps
-the prompt cheap.
+The context is capped at ``MAX_TOP_K`` to keep prompts focused and low-latency;
+the default of 6 passages is enough for this corpus while keeping prompt cost low.
 """
 
 from __future__ import annotations

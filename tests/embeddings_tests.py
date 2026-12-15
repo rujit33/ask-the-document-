@@ -211,6 +211,11 @@ def test_model_name_comes_from_environment() -> None:
     assert client.calls[0]["model"] == "test-embed-model"
 
 
+def test_blank_env_model_falls_back_to_default() -> None:
+    with mock.patch.dict(os.environ, {"GEMINI_EMBED_MODEL": "   "}):
+        assert embeddings.embedding_model() == embeddings.DEFAULT_EMBED_MODEL
+
+
 def test_output_dimension_can_be_overridden() -> None:
     client = FakeClient()
     embeddings.embed_documents(["hello"], client=client, output_dim=768)

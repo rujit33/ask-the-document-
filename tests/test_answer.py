@@ -59,6 +59,24 @@ def _api_error(status: int) -> APIError:
     return APIError(status, {"error": {"code": status, "message": f"status {status}"}})
 
 
+def _rate_limit_with_retry_info(seconds: float) -> APIError:
+    return APIError(
+        429,
+        {
+            "error": {
+                "code": 429,
+                "message": "quota exceeded",
+                "details": [
+                    {
+                        "@type": "type.googleapis.com/google.rpc.RetryInfo",
+                        "retryDelay": f"{seconds}s",
+                    }
+                ],
+            }
+        },
+    )
+
+
 def _passages(count: int = 3) -> list[RetrievedChunk]:
     return [
         RetrievedChunk(
@@ -119,7 +137,7 @@ def test_answerable_true_returns_answer_and_exact_sources_in_rank_order() -> Non
     assert call["config"].response_mime_type == "application/json"
     assert call["config"].response_schema is _LLMAnswer
     assert "ONLY the numbered passages" in call["contents"]
-    assert "[1] (en_01_test.md) passage 1" in call["contents"]
+    assert "[1] (en_01_test.md | Heading 1)\npassage 1" in call["contents"]
     assert "Answer language: English" in call["contents"]
     assert "Question: How much does standard delivery cost?" in call["contents"]
 
@@ -257,6 +275,31 @@ def test_gives_up_after_three_rate_limited_attempts() -> None:
     assert delays == [1.0, 2.0]
 
 
+def test_rate_limits_honour_server_retry_delay() -> None:
+    client = FakeClient(
+        responses=[SimpleNamespace(parsed=_payload(answer="Recovered."))],
+        errors=[_rate_limit_with_retry_info(12)],
+    )
+    delays: list[float] = []
+
+    with mock.patch.object(answer_module.time, "sleep", side_effect=delays.append):
+        result = answer_question("question", _passages(2), client=client)
+
+    assert result.answer == "Recovered."
+    assert len(client.calls) == 2
+    assert delays == [12 + answer_module.RETRY_MARGIN_SECONDS]
+
+
+def test_boolean_citations_are_ignored() -> None:
+    passages = _passages(2)
+    client = FakeClient(
+        responses=[SimpleNamespace(parsed=_LLMAnswer.model_construct(answerable=True, answer="Ok.", supporting_passages=[True]))]
+    )
+
+    with pytest.raises(AnswerError, match="cited no valid passage"):
+        answer_question("question", passages, client=client)
+
+
 @pytest.mark.parametrize("question", ["", "   ", None])
 def test_rejects_blank_question(question) -> None:
     with pytest.raises(ValueError):
@@ -287,3 +330,8 @@ def test_model_can_be_overridden() -> None:
 def test_model_comes_from_environment() -> None:
     with mock.patch.dict(os.environ, {"GEMINI_LLM_MODEL": "env-model"}):
         assert llm_model() == "env-model"
+
+
+def test_blank_env_model_falls_back_to_default() -> None:
+    with mock.patch.dict(os.environ, {"GEMINI_LLM_MODEL": "   "}):
+        assert llm_model() == answer_module.DEFAULT_LLM_MODEL

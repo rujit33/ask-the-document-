@@ -3,7 +3,7 @@
   "config": {
     "embedding_model": "gemini-embedding-001",
     "index_chunks": 107,
-    "data_dir": "E:\\matat\\matat\\data"
+    "data_dir": "data"
   },
   "k": 5,
   "metrics": {
@@ -344,7 +344,5 @@
       "excluded_from_retrieval_metrics": true
     }
   ],
-  "unanswerable_skipped": [
-    "q6"
-  ]
+  "unanswerable_skipped": ["q6"]
 }

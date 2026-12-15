@@ -40,7 +40,7 @@ STOPWORDS = frozenset(
     }
 )
 
-# ponytail: small Hebrew numeral map; add more languages only if evaluation needs them.
+# Hebrew number words mapped to numeric values for heuristic fact checks.
 HEBREW_NUMBERS = {
     "אחד": 1, "אחת": 1, "שניים": 2, "שתיים": 2, "שני": 2, "שתי": 2,
     "שלושה": 3, "שלוש": 3, "ארבעה": 4, "ארבע": 4, "חמישה": 5, "חמש": 5,

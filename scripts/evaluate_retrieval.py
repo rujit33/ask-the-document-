@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+from dotenv import load_dotenv  # noqa: E402
+
 from app import embeddings  # noqa: E402
 from app.evaluation import (  # noqa: E402
     QUESTIONS_PATH,
@@ -32,12 +34,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate source-document retrieval")
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
-    parser.add_argument("--output", type=Path, default=Path("data/retrieval_eval.json"))
+    parser.add_argument("--output", type=Path, default=DATA_DIR / "retrieval_eval.json")
     parser.add_argument("--k", type=int, default=5, help="top-k (must be >= 5)")
     args = parser.parse_args()
 
     if args.k < 5:
         parser.error("--k must be at least 5 to compute Recall@5")
+
+    load_dotenv()
 
     try:
         questions = load_questions(args.questions)

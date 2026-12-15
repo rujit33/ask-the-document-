@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from dotenv import load_dotenv  # noqa: E402
+
 from app.chunking import DOCUMENTS_DIR  # noqa: E402
 from app.ingestion import ingest_documents  # noqa: E402
 from app.store import DATA_DIR, VectorStore  # noqa: E402
@@ -25,6 +27,7 @@ def main() -> int:
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--rebuild", action="store_true", help="discard and re-embed everything")
     args = parser.parse_args()
+    load_dotenv()
 
     try:
         store = VectorStore(persist_dir=args.data_dir)

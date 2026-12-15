@@ -1,12 +1,11 @@
 .env
 .env.*
 !.env.example
-.venv
-AGENTS.md
-opencode.json
+.venv/
+venv/
+env/
 **/__pycache__/
-guide.md
+*.py[cod]
 .pytest_cache/
 data/chroma.sqlite3*
 data/*/
-task.md

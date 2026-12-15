@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT))
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
+from dotenv import load_dotenv  # noqa: E402
+
 from app import embeddings  # noqa: E402
 from app.answer import answer_question, llm_model  # noqa: E402
 from app.evaluation import (  # noqa: E402
@@ -34,12 +36,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate end-to-end RAG answers")
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
-    parser.add_argument("--output", type=Path, default=Path("data/answer_eval.json"))
+    parser.add_argument("--output", type=Path, default=DATA_DIR / "answer_eval.json")
     parser.add_argument("--k", type=int, default=DEFAULT_ANSWER_TOP_K)
     args = parser.parse_args()
 
     if not 1 <= args.k <= 8:
         parser.error("--k must be between 1 and 8")
+
+    load_dotenv()
 
     try:
         questions = load_questions(args.questions)

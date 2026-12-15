@@ -6,6 +6,7 @@ from collections.abc import Callable, Sequence
 from contextlib import asynccontextmanager
 from typing import Any
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 
 from app.answer import Answer, AnswerError, answer_question
@@ -30,6 +31,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         if store is None:
+            load_dotenv()
             app.state.store = VectorStore()
             ingest_documents(store=app.state.store)
         else:
