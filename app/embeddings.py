@@ -34,15 +34,20 @@ class EmbeddingError(RuntimeError):
     """A Gemini embedding request failed, after retrying where it made sense."""
 
 
-def embedding_model() -> str:
-    """Model name from the environment, so indexing and querying stay in sync."""
-    return os.environ.get("GEMINI_EMBED_MODEL", DEFAULT_EMBED_MODEL)
-
-
-def _default_client() -> genai.Client:
+def _load_env() -> None:
     from dotenv import load_dotenv
 
     load_dotenv()
+
+
+def embedding_model() -> str:
+    """Model name from the environment, so indexing and querying stay in sync."""
+    _load_env()
+    return os.environ.get("GEMINI_EMBED_MODEL", "").strip() or DEFAULT_EMBED_MODEL
+
+
+def _default_client() -> genai.Client:
+    _load_env()
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise EmbeddingError("GEMINI_API_KEY is not set")
@@ -57,7 +62,7 @@ def _status_code(exc: Exception) -> int | None:
     return None
 
 
-def _server_retry_delay(exc: Exception) -> float | None:
+def server_retry_delay(exc: Exception) -> float | None:
     """Read Google's RetryInfo delay ("39s") so free-tier limits can recover."""
     payload = getattr(exc, "response_json", None) or getattr(exc, "details", None)
     if isinstance(payload, dict):
@@ -76,6 +81,9 @@ def _server_retry_delay(exc: Exception) -> float | None:
 
     match = _RETRY_IN_MESSAGE_RE.search(str(exc))
     return float(match.group(1)) if match else None
+
+
+_server_retry_delay = server_retry_delay
 
 
 def _parse_vectors(response: types.EmbedContentResponse, expected: int) -> list[list[float]]:
@@ -108,7 +116,7 @@ def _embed_batch(
         except Exception as exc:  # noqa: BLE001 - classify by status, then re-raise
             status = _status_code(exc)
             if status in RETRYABLE_STATUS and attempt < MAX_ATTEMPTS:
-                delay = _server_retry_delay(exc)
+                delay = server_retry_delay(exc)
                 if delay is None:
                     delay = RETRY_BASE_SECONDS * 2 ** (attempt - 1)
                 else:
@@ -172,9 +180,11 @@ __all__ = [
     "DEFAULT_OUTPUT_DIM",
     "DOCUMENT_TASK",
     "QUERY_TASK",
+    "RETRY_MARGIN_SECONDS",
     "EmbeddingError",
     "embed_documents",
     "embed_query",
     "embed_texts",
     "embedding_model",
+    "server_retry_delay",
 ]
