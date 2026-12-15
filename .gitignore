@@ -9,5 +9,4 @@ guide.md
 .pytest_cache/
 data/chroma.sqlite3*
 data/*/
-
- 
+task.md
